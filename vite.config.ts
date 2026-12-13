@@ -95,8 +95,8 @@ function roadrollerPlugin(): Plugin {
   return {
     name: 'vite:roadroller',
     transformIndexHtml: {
-      enforce: 'post',
-      transform: async (html: string, ctx?: IndexHtmlTransformContext): Promise<string> => {
+      order: 'post',
+      handler: async (html: string, ctx?: IndexHtmlTransformContext): Promise<string> => {
         // Only use this plugin during build
         if (!ctx || !ctx.bundle) {
           return html;
@@ -165,6 +165,8 @@ async function embedJs(html: string, chunk: OutputChunk): Promise<string> {
   }
 
   const packer = new Packer(inputs, options);
+  // dist/ may not exist yet on a clean checkout (it is created when the bundle is written)
+  await fs.mkdir(path.join(__dirname, 'dist'), { recursive: true });
   await Promise.all([
     fs.writeFile(`${path.join(__dirname, 'dist')}/output.js`, htmlInJs),
     packer.optimize(process.env.LEVEL_2_BUILD ? 2 : 0) // Regular builds use level 2, but rr config builds use the supplied params

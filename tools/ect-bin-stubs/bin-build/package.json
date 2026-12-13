@@ -1,0 +1,8 @@
+{
+  "name": "bin-build",
+  "version": "0.0.0-local-stub",
+  "private": true,
+  "description": "Local dependency-free replacement for bin-build, used only by ect-bin",
+  "main": "index.js",
+  "license": "MIT"
+}
