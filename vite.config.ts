@@ -3,7 +3,7 @@ import path from 'path';
 import fs from 'fs/promises';
 import typescriptPlugin from '@rollup/plugin-typescript';
 import { OutputAsset, OutputChunk } from 'rollup';
-import { Input, InputAction, InputType, Packer } from 'roadroller';
+import type { Input, InputAction, InputType } from 'roadroller';
 import CleanCSS from 'clean-css';
 import { statSync } from 'fs';
 const { execFileSync } = require('child_process');
@@ -164,6 +164,9 @@ async function embedJs(html: string, chunk: OutputChunk): Promise<string> {
     options = { allowFreeVars: true };
   }
 
+  // Load roadroller through its native ES module entry. Its CommonJS entry goes
+  // through the unmaintained `esm` package, which crashes on Node 22+.
+  const { Packer } = await import('roadroller');
   const packer = new Packer(inputs, options);
   // dist/ may not exist yet on a clean checkout (it is created when the bundle is written)
   await fs.mkdir(path.join(__dirname, 'dist'), { recursive: true });

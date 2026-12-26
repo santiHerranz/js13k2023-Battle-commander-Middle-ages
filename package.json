@@ -51,7 +51,9 @@
     "css-what": "^8.1.0",
     "bin-build": "$bin-build",
     "bin-wrapper": "$bin-wrapper",
-    "logalot": "$logalot"
+    "logalot": "$logalot",
+    "domutils": "^4.1.0",
+    "css-select": "^7.0.0"
   },
   "author": "Rob Louie"
 }
